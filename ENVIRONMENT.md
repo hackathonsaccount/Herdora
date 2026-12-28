@@ -3,7 +3,7 @@
 | Name | Use |
 | --- | --- |
 | DB | Required Cloudflare D1 binding. Tables come from the SQL migrations. |
-| BUCKET | Required Cloudflare R2 binding for photos and supporting documents. |
+| SUPABASE_URL | Required server-only Supabase project URL for file storage. |\n| SUPABASE_SERVICE_ROLE_KEY | Required server-only Supabase secret key for private file storage. Never expose it to browsers. |\n\nCreate a **private** Supabase Storage bucket named `herdora-files`. The Worker uses its service key to upload, retrieve and delete photos and supporting documents; application session and role checks remain in the Worker.
 | HERDORA_ADMIN_ID | Optional server-only setting. Use the internal ID of a trusted, registered reviewer from Settings. Keep unset during evaluation. |
 
 The landing page, demonstration, presentation and pilot form are public. Registered farm and professional data require a valid HERDORA session and the applicable role or sharing grant. The internal administrator control appears only for the configured reviewer. The isolated demo administrator cannot verify registered professionals.
