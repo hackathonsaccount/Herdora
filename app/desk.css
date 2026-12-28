@@ -1,0 +1,620 @@
+/* One workspace and live evidence */
+.oneDesk {
+  --page-gap: clamp(14px, 1.6vw, 24px);
+  color: var(--text);
+}
+.deskSky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid var(--edge);
+  border-radius: 14px;
+  background: #113e30 url('/pasture.png') no-repeat 100% 66% / 75% auto;
+  color: #fffef4;
+  box-shadow: 0 4px var(--shade);
+  margin: 0 0 var(--page-gap);
+  padding: clamp(17px, 2.4vw, 33px);
+}
+.deskSky::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, #123e30 0%, #123e30 28%, #123e30eb 40%, #123e3000 76%);
+}
+.oneDesk[dir='rtl'] .deskSky {
+  background-position: 0 66%;
+}
+.oneDesk[dir='rtl'] .deskSky::before {
+  transform: scaleX(-1);
+}
+.deskSky > div {
+  max-width: 49%;
+}
+.skyName {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #daf2b8;
+  font-size: 0.95rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.app .deskSky h1 {
+  font-size: clamp(2.35rem, 3.3vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: 0.012em;
+  margin: 12px 0;
+  color: #fffef4;
+  text-shadow: 0 3px #061f1a;
+}
+.deskSky h1 span {
+  color: var(--glow);
+}
+.app .deskSky p {
+  margin: 0;
+  line-height: 1.5;
+  max-width: 42ch;
+  font-size: 1rem;
+  color: #f0f6eb;
+}
+.deskBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 30%);
+  gap: var(--page-gap);
+  align-items: start;
+}
+.deskBody .oneBox {
+  margin: 0;
+  background: var(--paper);
+  padding: clamp(16px, 1.8vw, 28px);
+  border: 1px solid var(--card-line);
+  gap: 17px;
+}
+.deskBody .oneBox > .spread {
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.deskBody .oneBox .oneAsk {
+  background: var(--meadow);
+  border: 1.5px solid var(--green);
+  padding: 8px;
+  border-radius: 12px;
+}
+.deskBody .oneBox .oneAsk .btn {
+  padding: 10px 22px;
+}
+.deskBody .oneBox .oneChips button {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  font-size: 0.93rem;
+  min-height: 42px;
+  justify-content: center;
+}
+.deskBody .oneBox .oneChips {
+  gap: 8px;
+}
+.deskBody .oneBox .oneChips[data-active='true'] {
+  display: none;
+}
+.deskBody .oneBox .oneResult {
+  padding: 0;
+  border: 0;
+  border-top: 2px solid var(--line);
+  border-radius: 0;
+  padding-block-start: 16px;
+  gap: 15px;
+}
+.oneDesk .oneBox summary {
+  font-size: 0.93rem;
+}
+.deskBody .oneBox .oneResult > .spread {
+  align-items: flex-start;
+  gap: 8px;
+}
+.deskBody .oneResult > .spread small {
+  font-style: italic;
+  flex: 1;
+}
+.deskBody .oneResult > p {
+  font-size: 1.01rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.radar {
+  display: grid;
+  gap: var(--page-gap);
+  min-width: 0;
+}
+.radar h3 {
+  font-size: 1.16rem;
+  margin: 0;
+  line-height: 1.3;
+  color: var(--text);
+  font-weight: 720;
+}
+.radar .caseLaunch,
+.radarPanel,
+.caseCard {
+  background: var(--paper);
+  padding: 18px 20px;
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.radar .caseLaunch {
+  background: var(--mist);
+  border-color: var(--card-line);
+  padding-top: 12px;
+}
+.radar .caseLaunch h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.58rem;
+  line-height: 1.15;
+}
+.radar .caseLaunch p {
+  font-size: 0.98rem;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
+}
+.caseLaunch .btn {
+  justify-content: center;
+  margin-top: 3px;
+}
+.radarPanel button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+  padding: 13px 0 5px;
+  font-weight: 620;
+  cursor: pointer;
+  font-size: 0.98rem;
+}
+.radarPanel button:hover span {
+  text-decoration: underline;
+}
+.radarPanel button span {
+  flex: 1;
+  min-width: 0;
+}
+.radarPanel button svg {
+  width: 19px;
+  height: 19px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+.radarPanel button svg:last-child {
+  width: 15px;
+}
+.radarPanel small,
+.caseName small,
+.weightEvidence small {
+  display: block;
+  font-weight: 450;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.mobileCase {
+  display: none;
+}
+.reasonSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.reasonSteps li {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 0.87rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.subjectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 10px;
+}
+.caseCard {
+  background: var(--meadow);
+  padding: 15px 17px;
+  align-content: start;
+  gap: 12px;
+}
+.caseName,
+.caseMetric,
+.weightEvidence {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text);
+  flex-wrap: wrap;
+}
+.caseName > div {
+  flex: 1;
+}
+.caseName:hover b,
+.sourceNote:hover b {
+  text-decoration: underline;
+}
+.caseMetric,
+.weightEvidence {
+  font-size: 0.93rem;
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+}
+.caseMetric > span {
+  flex: 1 1 115px;
+}
+.caseMetric b {
+  font-variant-numeric: tabular-nums;
+}
+.weightEvidence svg {
+  width: min(47%, 220px);
+  color: var(--green);
+  min-width: 115px;
+}
+.weightEvidence b {
+  font-size: 1.12rem;
+}
+.signalStrip {
+  background: var(--paper);
+  padding: 14px;
+  border-radius: 10px;
+}
+.signalStrip .spread {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.signalPlot {
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+  margin: 15px 0 5px;
+  height: 55px;
+}
+.signalPlot div {
+  background: var(--card-line);
+  border-radius: 3px 3px 0 0;
+}
+.signalPlot div[data-period='old'] {
+  background: #c7882b;
+}
+.signalPlot div[data-period='new'] {
+  background: var(--green);
+}
+.oneResult .signalStrip p {
+  font-size: 0.95rem;
+  font-weight: 450;
+  line-height: 1.42;
+  margin-top: 12px;
+}
+.sourceNote {
+  display: grid;
+  padding: 12px 0;
+  gap: 5px;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+.sourceNote span {
+  line-height: 1.4;
+}
+.briefCopy summary svg {
+  display: inline;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
+.oneBox .briefCopy p {
+  font-weight: 450;
+  font-size: 0.99rem;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.decisionActions .btn {
+  white-space: normal;
+  min-height: 42px;
+}
+.offerLine.choiceOffer {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.choiceOffer > div {
+  flex: 1 1 215px;
+}
+.projection {
+  display: grid;
+  grid-template-columns: minmax(75px, 24%) minmax(34px, 1fr) minmax(75px, auto);
+  gap: 8px;
+  align-items: center;
+  font-size: 0.91rem;
+}
+.projection > div {
+  background: var(--line);
+  height: 9px;
+  border-radius: 3px;
+}
+.projection i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  border-radius: 3px;
+}
+.projection:last-child i {
+  background: #c78a32;
+}
+.oneDesk + .oneLinks {
+  margin: 20px 0;
+}
+.oneDesk summary,
+.oneDesk button {
+  touch-action: manipulation;
+}
+.oneDesk [disabled] {
+  opacity: 0.55;
+  cursor: wait;
+}
+.oneDesk[dir='rtl'] :is(h3, h2) {
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+@media (max-width: 1150px) {
+  .deskBody {
+    grid-template-columns: minmax(0, 1fr) 245px;
+  }
+  .radar .caseLaunch,
+  .radarPanel {
+    padding: 14px;
+  }
+  .deskSky {
+    background-size: 90% auto;
+  }
+  .deskBody .oneBox h2 {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 950px) {
+  .deskBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .radar {
+    grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr));
+  }
+  .radar .caseLaunch {
+    display: none;
+  }
+  .mobileCase {
+    display: block;
+    background: var(--mist);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-weight: 650;
+    padding: 11px;
+    text-align: start;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 620px) {
+  .deskSky {
+    background-size: auto 145%;
+    background-position: 85% 75%;
+    padding: 15px;
+  }
+  .deskSky::before {
+    background: linear-gradient(90deg, #103f30 5%, #103f30df 56%, #103f301f);
+  }
+  .deskSky > div {
+    max-width: 88%;
+  }
+  .app .deskSky h1 {
+    font-size: clamp(1.95rem, 8.6vw, 2.6rem);
+    margin: 9px 0 4px;
+  }
+  .app .deskSky p {
+    display: none;
+  }
+  .skyName {
+    font-size: 0.9rem;
+  }
+  .deskBody .oneBox {
+    gap: 12px;
+    padding: 14px;
+  }
+  .deskBody .oneBox .oneAsk {
+    padding: 5px;
+  }
+  .deskBody .oneBox .oneAsk .btn {
+    padding: 8px 11px;
+  }
+  .caseCard,
+  .signalStrip {
+    padding: 11px;
+  }
+  .caseName .sprite {
+    display: block;
+  }
+  .deskBody .oneBox > .spread > .row:nth-child(2) {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .oneDesk .oneBox .btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .projection {
+    font-size: 0.86rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oneDesk * {
+    transition: none !important;
+  }
+}
+.marginTest {
+  gap: 9px;
+}
+.marginTest output > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  padding: 4px 0;
+}
+.marginTest output > span:last-of-type {
+  border-top: 1px solid var(--card-line);
+  font-weight: bold;
+  margin-top: 4px;
+}
+.marginTest label {
+  font-size: 0.95rem;
+}
+.modelBox,
+.deckIndex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.modelBox > div {
+  flex: 1 1 340px;
+  max-width: 50ch;
+}
+.modelBox h2 {
+  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  margin-block: 1rem;
+}
+.deckIndex label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+.deckIndex select {
+  min-width: 0;
+  width: auto;
+  max-width: min(62vw, 330px);
+}
+.oneAnswer {
+  scroll-margin-top: 100px;
+}
+.groupSchedule {
+  background: var(--mist);
+  border: 1px solid var(--card-line);
+  padding: 13px 15px;
+  border-radius: 12px;
+}
+.groupSchedule summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.groupSchedule summary svg {
+  vertical-align: middle;
+  margin-inline-end: 8px;
+}
+.groupSchedule .row {
+  margin-top: 12px;
+  gap: 12px;
+  align-items: center;
+}
+.groupSchedule .row label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.93rem;
+  cursor: pointer;
+}
+.groupSchedule .row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.groupSchedule .row input[type='date'] {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+}
+.site .demoSignal.bellaDemo {
+  overflow: hidden;
+  min-width: 0;
+  --gutter: clamp(16px, 2.2vw, 30px);
+  padding: var(--gutter);
+}
+.pastureStrip {
+  background: url('/pasture.png') center 68% / cover;
+  height: clamp(115px, 11vw, 165px);
+  margin: calc(-1 * var(--gutter)) calc(-1 * var(--gutter)) 0;
+  image-rendering: pixelated;
+  border-bottom: 2px solid var(--edge);
+}
+.deckIndex {
+  margin-block: 16px;
+  gap: 13px;
+}
+.pitchTime {
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.pitchTime b {
+  font-size: 1.25rem;
+}
+.pitchSteps {
+  width: 100%;
+  display: flex;
+  gap: 6px;
+  margin: 6px auto;
+}
+.pitchSteps button {
+  display: block;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  cursor: pointer;
+  padding: 11px 0;
+}
+.pitchSteps button:before {
+  content: '';
+  display: block;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.pitchSteps button[data-done='true']:before {
+  background: var(--green);
+}
+.pitchSteps button[aria-current='step']:before {
+  background: #db903b;
+}
+@media (max-width: 650px) {
+  .deckIndex .row {
+    gap: 9px;
+  }
+  .site .deck .deckIndex .btn {
+    font-size: 0.87rem;
+    padding: 9px 12px;
+  }
+  .pitchSteps {
+    gap: 3px;
+  }
+}

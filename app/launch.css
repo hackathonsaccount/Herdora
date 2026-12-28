@@ -1,0 +1,327 @@
+.discover,
+.signalLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.discover {
+  background: var(--mist);
+  padding: clamp(18px, 4vw, 58px);
+  border-radius: 24px;
+  align-items: center;
+  gap: clamp(30px, 5vw, 72px);
+  margin-block: 3.5rem;
+}
+.discover h2,
+.discover h1 {
+  font-size: clamp(1.9rem, 3.1vw, 3.5rem);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.discover p,
+.patternTop p {
+  margin: 0;
+}
+.discover > .wide {
+  grid-column: 1/-1;
+  max-width: 760px;
+}
+.demoSignal,
+.patternCard {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.demoSignal {
+  padding: clamp(17px, 2.3vw, 34px);
+  display: grid;
+  gap: 20px;
+  box-shadow: 4px 6px 0 #d0dcca;
+}
+.demoSignal > .row {
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 0.86rem;
+}
+.demoSignal .row .row {
+  gap: 4px;
+}
+.compare {
+  display: grid;
+  grid-template-columns: auto minmax(32px, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+.compare span {
+  width: 106px;
+}
+.compare div {
+  background: #edf1eb;
+  border-radius: 4px;
+}
+.compare i {
+  height: 16px;
+  background: var(--green);
+  display: block;
+  border-radius: 4px;
+}
+.compare + .compare i {
+  background: #e9a539;
+}
+.classify,
+.evidenceList,
+.signalMain,
+.patternBody,
+.patternTop,
+.method {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.classify {
+  background: var(--mist);
+  border-radius: 10px;
+  padding: 15px;
+  gap: 7px;
+}
+.patternBanner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--pine);
+  color: white;
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+.patternBanner:hover {
+  color: white;
+  background: var(--green);
+}
+.patternBanner small {
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  display: block;
+}
+.radar {
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  background: #ffffff15;
+  border-radius: 50%;
+  color: var(--gold);
+}
+.signalLayout,
+.patternBanner,
+.evidenceList {
+  overflow-wrap: anywhere;
+}
+.patternBody,
+.patternTop {
+  padding: clamp(16px, 2.2vw, 28px);
+}
+.patternTop {
+  background: linear-gradient(155deg, #e8f1df, #f6f8ef);
+  border-bottom: 1px solid var(--line);
+}
+.patternTop h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+.sigLabel,
+.reviews > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sigLabel {
+  color: var(--green);
+  font-size: 0.83rem;
+  font-weight: 720;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.reviews h2 {
+  font-size: 1.3rem;
+}
+.signalChart {
+  display: flex;
+  gap: 2%;
+  align-items: end;
+  justify-content: space-evenly;
+  border-top: 1px solid #133e311a;
+  padding-top: 18px;
+}
+.signalChart > div {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.signalChart small {
+  font-size: clamp(0.58rem, 1.2vw, 0.78rem);
+  font-variant-numeric: tabular-nums;
+}
+.signalChart > div > div {
+  border-radius: 4px 4px 0 0;
+  background: #a0b59d;
+}
+.signalChart .currentBar > div {
+  background: #d68d24;
+}
+.signalChart .previousBar > div {
+  background: var(--green);
+}
+.reportLine {
+  margin: 14px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.reportLine small {
+  display: block;
+}
+.reportLine p {
+  margin: 3px 0;
+  white-space: pre-wrap;
+}
+.method {
+  padding: 10px 4px;
+  font-size: 0.94rem;
+  display: block;
+}
+.method summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.evidenceList {
+  max-height: 32vh;
+  overflow: auto;
+  padding: 8px;
+}
+.evidenceList small,
+.patternBody .listrow small {
+  display: block;
+}
+.evidenceList label.row,
+.discover label.row {
+  display: flex;
+  align-items: center;
+}
+.video video {
+  border-radius: 10px;
+  width: 100%;
+  max-height: 350px;
+  background: #0b211a;
+}
+.video video[muted],
+.video video.local {
+  max-width: 180px;
+}
+@media (max-width: 970px) {
+  .discover,
+  .signalLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .signalLayout .filters select {
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .patternBanner .grow {
+    flex-basis: 66%;
+  }
+  .discover {
+    margin-block: 2rem;
+  }
+  .patternBody .listrow {
+    flex-wrap: wrap;
+  }
+  .patternBody .listrow .grow {
+    flex-basis: 58%;
+  }
+  .workspace .filters select {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .demoSignal {
+    gap: 12px;
+  }
+  .discover .btn {
+    white-space: normal;
+  }
+}
+@media print {
+  .workspacebar,
+  aside,
+  .demoline,
+  .filters,
+  button,
+  .btn,
+  .reviews,
+  .toast {
+    display: none !important;
+  }
+  .workspace,
+  .signalLayout {
+    display: block;
+    width: 100%;
+  }
+  .patternCard {
+    break-inside: avoid;
+  }
+  .patternTop {
+    print-color-adjust: exact;
+  }
+}
+.reviewTip {
+  background: #fff3ce;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+.reviewTip p {
+  margin: 4px 0 0;
+  color: #5b481a;
+}
+.costTest {
+  width: min(100%, 380px);
+  flex: none;
+  background: white;
+  border-radius: 15px;
+  padding: 24px;
+  border: 1px solid var(--line);
+}
+.costTest input {
+  padding: 0;
+  min-height: 32px;
+  accent-color: var(--green);
+}
+.costTest output {
+  background: var(--mist);
+  padding: 15px;
+  border-radius: 10px;
+}
+.costTest small {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 930px) {
+  .deck article:has(.costTest) {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media print {
+  .app {
+    display: block;
+  }
+  .signalChart {
+    print-color-adjust: exact;
+  }
+}
