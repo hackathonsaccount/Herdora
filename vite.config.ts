@@ -43,7 +43,7 @@ export default defineConfig(async () => {
         inspectorPort: false,
         config: {
           main: "./worker/index.ts",
-          d1_databases: [{ binding: "DB", database_name: "local", database_id: "00000000-0000-4000-8000-000000000000" }],
+          d1_databases: [{ binding: "DB", database_name: "local", database_id: "968c77ed-7399-41e9-945e-77e0b4334be8" }],
           compatibility_flags: ["nodejs_compat"],
         },
       }),
