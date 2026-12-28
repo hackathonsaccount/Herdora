@@ -24,6 +24,52 @@ import {
 import { categories, patterns, providerTag } from './intelligence.ts'
 import { stripeMode, paymentPage } from './payments.ts'
 type Bindings = Cloudflare.Env
+
+const storageBucket = 'herdora-files'
+function storageConfig(env: Bindings) {
+  const base = env.SUPABASE_URL?.replace(/\\/+$/, '')
+  const key = env.SUPABASE_SERVICE_ROLE_KEY
+  if (!base || !key) throw new Error('Supabase Storage is not configured.')
+  return { base, key }
+}
+function storageObjectPath(key: string) {
+  return key.split('/').map(encodeURIComponent).join('/')
+}
+async function storageUpload(env: Bindings, key: string, body: Uint8Array, mime: string) {
+  const { base, key: secret } = storageConfig(env)
+  const response = await fetch(base + '/storage/v1/object/' + storageBucket + '/' + storageObjectPath(key), {
+    method: 'POST',
+    headers: {
+      apikey: secret,
+      Authorization: 'Bearer ' + secret,
+      'Content-Type': mime,
+      'x-upsert': 'false',
+    },
+    body: body as BodyInit,
+  })
+  if (!response.ok) throw new Error('Supabase Storage upload failed: ' + response.status)
+}
+async function storageDownload(env: Bindings, key: string) {
+  const { base, key: secret } = storageConfig(env)
+  const response = await fetch(base + '/storage/v1/object/' + storageBucket + '/' + storageObjectPath(key), {
+    headers: { apikey: secret, Authorization: 'Bearer ' + secret },
+  })
+  if (!response.ok) return null
+  return response
+}
+async function storageDelete(env: Bindings, key: string) {
+  const { base, key: secret } = storageConfig(env)
+  const response = await fetch(base + '/storage/v1/object/' + storageBucket, {
+    method: 'DELETE',
+    headers: {
+      apikey: secret,
+      Authorization: 'Bearer ' + secret,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ prefixes: [key] }),
+  })
+  if (!response.ok) throw new Error('Supabase Storage delete failed: ' + response.status)
+}
 const id = () => crypto.randomUUID()
 const bytes = (s: string) => new TextEncoder().encode(s)
 const hex = (b: ArrayBuffer) =>
@@ -304,7 +350,7 @@ async function serve(req: Request, env: Bindings) {
         required(url.searchParams.get('document')),
       )
       check(doc && (await findAnimal(doc.animal)))
-      const file = await env.BUCKET.get(doc.object_key)
+      const file = await storageDownload(env, doc.object_key)
       check(file, 'File unavailable.')
       await event('Document downloaded', doc.id).run()
       return new Response(file.body as any, {
@@ -321,7 +367,7 @@ async function serve(req: Request, env: Bindings) {
       check(me)
       const a = await findAnimal(required(url.searchParams.get('photo')))
       check(a?.photo)
-      const photo = await env.BUCKET.get(a.photo)
+      const photo = await storageDownload(env, a.photo)
       check(photo)
       return new Response(photo.body as any, {
         headers: {
@@ -1755,7 +1801,7 @@ async function serve(req: Request, env: Bindings) {
       check(image, 'Use a JPEG up to 1.2 MB.')
       const file = image.body
       photo = uid + '/' + id()
-      await env.BUCKET.put(photo, file)
+      await storageUpload(env, photo, file, 'image/jpeg')
     }
     const values = [name, tag, species, breed, herd, status, stringify(details), photo]
     add(
@@ -1787,7 +1833,7 @@ async function serve(req: Request, env: Bindings) {
       )
     add(event(old ? 'Animal updated' : 'Animal registered', aid))
     await commit()
-    if (old?.photo && photo !== old.photo) await env.BUCKET.delete(old.photo)
+    if (old?.photo && photo !== old.photo) await storageDelete(env, old.photo)
     return json({ ok: true, id: aid })
   }
   if (action === 'correction') {
@@ -1941,7 +1987,7 @@ async function serve(req: Request, env: Bindings) {
       const file = decodeDocument(p.attachment)
       check(file, 'Attach a PDF, PNG or JPEG up to 1.2 MB.')
       const key = uid + '/' + id()
-      await env.BUCKET.put(key, file.body)
+      await storageUpload(env, key, file.body, file.mime)
       add(
         q(
           'INSERT INTO attachments(id,record,object_key,filename,mime,bytes) VALUES(?,?,?,?,?,?)',
@@ -1956,7 +2002,7 @@ async function serve(req: Request, env: Bindings) {
       try {
         return await commit({ id: rid })
       } catch (e) {
-        await env.BUCKET.delete(key)
+        await storageDelete(env, key)
         throw e
       }
     }
