@@ -1,0 +1,10 @@
+create table v11_logins (owner text primary key references users(id) on delete cascade, identity_id text not null unique, created text not null);
+create table v11_atlas (owner text not null references farms(owner), revision integer not null check(revision>0), body text not null, created text not null, primary key(owner,revision));
+create table v11_decisions (owner text not null references farms(owner), code text not null, state text not null check(state in ('Later','Dismiss','Investigate','Accept','Reset')), day text not null, until_day text not null, primary key(owner,code));
+create table v11_life (id text primary key, owner text not null references farms(owner), animal text not null references animals(id), kind text not null, day text not null, amount double precision, unit text, due text, notes text not null, parent text references animals(id), created text not null);
+create index v11_by_animal on v11_life(owner,animal,day);
+create table v11_usage (owner text not null references farms(owner), service text not null, day text not null, total integer not null check(total>=0), primary key(owner,service,day));
+create index v11_period on v11_usage(day,service);
+create table v11_contracts (owner text primary key references farms(owner), plan text not null check(plan in ('Free','Growth','Pro','Enterprise')), monthly_cents integer not null check(monthly_cents>=0), activated text not null, cancelled text);
+create table v11_briefs (owner text not null references farms(owner), day text not null, body text not null, primary key(owner,day));
+create table v11_cache (owner text not null references farms(owner), service text not null, fingerprint text not null, body text not null, expires bigint not null, primary key(owner,service,fingerprint));

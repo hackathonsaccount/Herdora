@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40" shape-rendering="crispEdges">
+ <title>HERDORA</title>
+ <path fill="#103d2d" d="M8 1h3v4h4v2h14V5h4V1h3v7h-2v2h9v7h-3v3h-6v9h-2v6h-4v3H16v-3h-4v-6h-2v-9H4v-3H1v-7h9V8H8z"/>
+ <path fill="#66aa64" d="M4 13h6v4H6v-2H4zm30 0h6v2h-2v2h-4zM13 11h3v13h-3z"/>
+ <path fill="#fffdf3" d="M20 10h4v4h4v4h-4v4h-4v-4h-4v-4h4zM15 28h2v-2h10v2h2v5h-3v2h-8v-2h-3z"/>
+ <path fill="#153e2f" d="M18 29h2v3h-2zm6 0h2v3h-2z"/>
+ <path fill="#f0b34c" d="M5 19h4v5H5z"/>
+</svg>

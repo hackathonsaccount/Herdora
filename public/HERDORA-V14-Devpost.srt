@@ -1,0 +1,121 @@
+1
+00:00:00,250 --> 00:00:03,850
+In seven days, this farm could run out of water.
+
+2
+00:00:04,000 --> 00:00:09,150
+On our practice farm, a heatwave leaves
+a gap of four hundred and eighty litres.
+
+3
+00:00:11,150 --> 00:00:13,000
+The farmer needs a reserve, too.
+
+4
+00:00:13,350 --> 00:00:19,550
+Ask HERDORA One to protect it, and the delivery
+jumps to four thousand and eighty litres.
+
+5
+00:00:20,250 --> 00:00:24,400
+Now the tanker is six days
+late. Neither plan works.
+
+6
+00:00:24,750 --> 00:00:29,300
+So when's the last day a
+delivery could actually help?
+
+7
+00:00:29,500 --> 00:00:34,850
+One replays the week, day by
+day, to find that deadline.
+
+8
+00:00:35,050 --> 00:00:39,600
+Set an eight dollar limit, and
+watch the recommendation change.
+
+9
+00:00:40,200 --> 00:00:45,300
+The smaller order fits. But look at
+what happens to the weekly cost.
+
+10
+00:00:45,550 --> 00:00:50,400
+In this example, the cheaper
+order loses a feed discount.
+
+11
+00:00:50,650 --> 00:00:54,350
+The farmer can see the tradeoff before agreeing.
+
+12
+00:00:54,650 --> 00:00:59,600
+And the next tank reading tells
+us how close the forecast came.
+
+13
+00:01:00,200 --> 00:01:04,050
+Across the yard, Bella has stopped eating.
+
+14
+00:01:04,350 --> 00:01:09,250
+Two other cows have similar
+notes. Both have visits planned.
+
+15
+00:01:09,550 --> 00:01:11,400
+Bella doesn't.
+
+16
+00:01:11,700 --> 00:01:15,900
+The farmer shares her notes.
+The clinic assigns a callback.
+
+17
+00:01:16,150 --> 00:01:19,500
+One person now owns the next step.
+
+18
+00:01:20,200 --> 00:01:24,900
+A field note can start offline,
+then sync when the signal returns.
+
+19
+00:01:25,150 --> 00:01:30,450
+Mapbox connects fields to nearby services.
+Local weather helps teams plan their rounds.
+
+20
+00:01:30,700 --> 00:01:35,650
+On connected farms, FreeAI can
+rank the checks, with permission.
+
+21
+00:01:35,900 --> 00:01:40,550
+The app calculates the numbers.
+The farmer approves the action.
+
+22
+00:01:41,250 --> 00:01:45,750
+Our first customer would be a livestock clinic.
+
+23
+00:01:46,000 --> 00:01:51,350
+We'd time ten callbacks, then compare the value
+of time saved with seventy-nine dollars a month.
+
+24
+00:01:51,700 --> 00:01:55,450
+That's a price to test. You
+can change the assumptions.
+
+25
+00:01:55,650 --> 00:01:59,650
+Try the heatwave yourself. Make the truck late.
+
+26
+00:01:59,950 --> 00:02:02,650
+HERDORA. See what needs you next.
+

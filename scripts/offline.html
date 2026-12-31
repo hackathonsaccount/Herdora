@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERDORA V14 · Start here</title>
+<link rel="icon" href="public/favicon.svg">
+<style>
+@font-face{font-family:Grove;src:url('public/grove.woff')}
+@font-face{font-family:Inter;src:url('public/inter.woff2')}
+*{box-sizing:border-box}
+:root{--display:Grove,Inter,sans-serif;--ink:#113f33}
+body{margin:0;background:#fbf8ea;color:#113f33;font:500 16px/1.55 Inter,Arial,sans-serif}
+main,nav,.wrap,footer{margin:auto;width:min(92%,1170px)}
+nav,.brand,.choices,.btn{display:flex;align-items:center;flex-wrap:wrap;gap:17px}
+nav{justify-content:space-between;min-height:80px;padding:12px 0}
+a{color:inherit;font-weight:650;text-underline-offset:4px}
+.brand{font:25px var(--display);gap:9px;text-decoration:none}
+.brand img{width:38px}
+.brand span{font:700 14px monospace;padding:4px 7px;background:#ffce65;border-radius:4px}
+.head{background:#0d372d;color:#fffbee;padding:clamp(25px,4vw,60px) 0}
+.showcase{display:grid;grid-template-columns: .8fr 1.4fr;gap:4vw;align-items:center}
+h1{font:400 clamp(34px,3.7vw,59px)/1.13 var(--display);margin:14px 0}
+h1 em{color:#ffcf6e;font-style:normal}
+.head small{font:700 14px/1.4 monospace;color:#a9e2bc;letter-spacing:.045em}
+.btn{border:0;border-radius:9px;background:#1b583d;color:white;font:700 16px/1.35 Inter,sans-serif;cursor:pointer;display:inline-flex;padding:13px 19px;gap:9px;text-decoration:none}
+.head .btn{color:#113f33;background:#ffce69;margin-top:10px}
+video{display:block;aspect-ratio:16/9;width:100%;border-radius:15px;background:#07271f;box-shadow:0 14px 42px #05231f}
+.cues{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-top:14px}
+.cues button{font:650 14px/1.45 Inter,sans-serif;color:#e2f9e9;border:1px solid #5e8b78;border-radius:6px;background:#153c30;padding:7px 10px;cursor:pointer}
+.cues button:hover{background:#305d45}
+#start{background:#e0efda;padding:clamp(22px,3vw,45px);border-radius:16px;margin:24px auto 30px}
+#start h2{font:400 clamp(23px,2.6vw,40px)/1.28 var(--display);margin:0 0 18px}
+#start code{display:inline-block;background:#103d32;color:#ffdc8d;padding:5px 12px;border-radius:5px;font-size:16px;overflow-wrap:anywhere}
+#trial{border-top:2px solid #103d32;margin:30px 0}
+footer{padding:22px 0 35px;font-size:14px}
+:focus-visible{outline:3px solid #ef8928;outline-offset:3px}
+@media(max-width:820px){.showcase{grid-template-columns:1fr}.choices{font-size:14px;gap:12px}.brand{font-size:21px}nav{gap:10px}.head p{margin-bottom:7px}.cues{justify-content:start}}
+/* V14_CSS */
+</style>
+</head>
+<body>
+<nav aria-label="Release guide">
+<a href="#film" class="brand"><img alt="" src="public/favicon.svg">HERDORA <span>V14</span></a>
+<div class="choices"><a href="#lab">Water planner</a><a href="#trial">Clinic trial</a><a href="#start">Full app</a></div>
+</nav>
+<div class="head" id="film"><div class="wrap showcase">
+<div><small>DEVPOST FILM &nbsp; / &nbsp; 02:03</small>
+<h1>See what needs <em>you next.</em></h1>
+<p>Can a farm get through a heatwave if the tanker is six days late? Try it on a fictional farm, then test the economics of clinic follow-ups.</p>
+<a class="btn" href="#lab">Try the heatwave →</a></div>
+<div>
+<video controls playsinline preload="metadata" src="public/HERDORA-V14-Devpost.mp4" poster="public/HERDORA-V14.jpg" aria-label="HERDORA V14 narrated demo"></video>
+<div class="cues"><button data-time="0">00:00 Heat</button><button data-time="20">00:20 Delay</button><button data-time="60">01:00 Bella</button><button data-time="80">01:20 Atlas</button><button data-time="101">01:41 Pricing</button></div>
+</div>
+</div></div>
+<div id="lab"></div>
+<main>
+<section id="start">
+<h2>Run HERDORA One on your computer</h2>
+<p>The film, water exercise and clinic worksheet on this page work offline. To ask your own questions, use the full app with Node.js 24.</p>
+<ol>
+<li>Extract the entire ZIP. Open a terminal in the folder containing this page.</li>
+<li>Run <code>node pilot.mjs</code> and keep the terminal open. No npm install is needed.</li>
+<li>Open the local app below. Choose <b>Practice farm</b>, then <b>Ask HERDORA One</b>. Try “Protect the reserve”, then “What if the truck is six days late?”</li>
+</ol>
+<a class="btn" href="http://127.0.0.1:4371/" target="_blank" rel="noopener">Open local app →</a>
+<p>Use fictional data. The SQLite pilot stays on your device. Press Ctrl+C in the terminal to stop it. Live maps and cloud ranking require separate setup.</p>
+</section>
+<div id="trial"></div>
+</main>
+<footer><div class="choices"><a href="public/HERDORA-V14-Devpost.mp4">MP4 film</a><a href="public/HERDORA-V14-Devpost.srt" download>English captions</a><a href="docs/V14.md">Demo guide</a><a href="README.md">Developer notes</a></div></footer>
+<script type="text/plain" id="captions">V14_CAPTIONS</script>
+<script>/* V14_JS */</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+.page8,
+.panel8,
+.film8,
+.command8,
+.duo8,
+.studio8,
+.forecastGrid {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.page8 {
+  gap: 21px;
+}
+.panel8,
+.command8 > * {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  padding: clamp(14px, 2vw, 24px);
+  box-shadow: 0 3px var(--shade);
+  align-content: start;
+}
+.panel8 :is(h2, h3, p),
+.film8 p,
+.page8 h1 {
+  margin: 0;
+}
+.panel8 small,
+.command8 small,
+.page8 small {
+  display: block;
+  font: 500 0.88rem/1.48 system-ui;
+  color: var(--quiet);
+}
+.panel8 summary,
+.film8 summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.panel8 details[open],
+.film8 details[open] {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.panel8 details[open] > * + *,
+.film8 details[open] > * + * {
+  margin-block-start: 10px;
+}
+.line8 {
+  padding-block: 12px 5px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.line8 p {
+  margin-top: 7px;
+}
+.band8,
+.command8 > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.band8 {
+  background:
+    linear-gradient(96deg, #123e30 20%, #123e30e0 58%, #10382a66),
+    url('/pasture.png') 70% 58% / cover;
+  color: #fffef4;
+  clip-path: var(--corners);
+  padding: 24px;
+  flex-wrap: wrap;
+  min-height: 112px;
+}
+.band8 > div {
+  flex: 1 1 210px;
+}
+.band8 b {
+  font-size: 1.16rem;
+  color: #ffdf8a;
+}
+.page8 .band8 p {
+  color: #fffef4;
+  margin: 5px 0 0;
+}
+.command8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--page-gap);
+}
+.command8 > * {
+  padding: 15px 11px;
+  gap: 9px;
+  text-align: start;
+  font: 700 0.98rem/1.28 system-ui;
+  text-decoration: none;
+  min-width: 0;
+  cursor: pointer;
+}
+.command8 > *:is(:hover, :focus-visible) {
+  background: var(--mist);
+  border-color: var(--green);
+}
+.command8 svg {
+  flex: none;
+  color: var(--green);
+  width: 21px;
+}
+.command8 > :first-child {
+  background: #154834;
+  color: #fffef4;
+  border-color: var(--edge);
+}
+.command8 > :first-child:is(:hover, :focus-visible) {
+  background: #225d40;
+}
+.command8 > :first-child :is(small, svg) {
+  color: #ffe197;
+}
+.command8 > :first-child svg:last-child {
+  margin-inline-start: auto;
+  width: 16px;
+}
+.command8 small {
+  margin-top: 3px;
+  font-size: 0.78rem;
+}
+.deskSky h1 span.v8badge {
+  font: normal 0.9rem var(--display);
+  display: inline-block;
+  vertical-align: middle;
+  text-shadow: none;
+  letter-spacing: 0.05em;
+  padding: 6px 10px;
+  color: #113e30;
+  background: #ffcf61;
+  clip-path: var(--corners);
+}
+.duo8,
+.forecastGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.duo8 {
+  gap: 12px;
+}
+.duo8 label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  min-width: 0;
+  align-content: end;
+  height: 100%;
+}
+.duo8 input,
+.duo8 select {
+  width: 100%;
+  min-width: 0;
+}
+.studio8 {
+  grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.3fr);
+  align-items: start;
+}
+.plot8 {
+  padding: 12px;
+  background: #eef4e2;
+  border-radius: 10px;
+  color: #153a2a;
+}
+.plot8 small {
+  color: #465c4b;
+}
+.plot8 svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.plot8 input[type='range'] {
+  padding: 0;
+  width: 100%;
+  accent-color: #226443;
+  background: transparent;
+  min-height: 32px;
+  margin: 0;
+}
+.status8 {
+  font-weight: 650;
+  background: var(--mist);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  padding: 5px 9px;
+}
+.status8[data-alert='true'] {
+  color: #513613;
+  background: #ffdf8a;
+}
+.columns8 {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 132px;
+  direction: ltr;
+}
+.columns8 > div {
+  display: grid;
+  align-content: end;
+  text-align: center;
+  gap: 6px;
+  font-size: 0.82rem;
+}
+.columns8 i {
+  background: #86ad75;
+  border-radius: 2px;
+}
+.columns8 > div:nth-child(9) i {
+  background: #23734b;
+}
+.columns8 > div:last-child i {
+  background: repeating-linear-gradient(130deg, #eba935, #eba935 4px, #ffdf8a 4px, #ffdf8a 8px);
+}
+.columns8 small {
+  font-size: 0.7rem;
+}
+.film8 {
+  max-width: 970px;
+  padding-block: clamp(25px, 5vw, 64px);
+}
+.site .film8 h1 {
+  font-size: clamp(2.1rem, 4.6vw, 4rem);
+  line-height: 1.12;
+  margin: 5px 0;
+}
+.film8 video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #123e30;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: 0 4px var(--shade);
+}
+.film8 details {
+  margin-top: 6px;
+}
+.site .watch8 {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: inherit;
+}
+#model {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 1120px) {
+  .command8 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .forecastGrid,
+  .studio8 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .command8 {
+    gap: 9px;
+  }
+  .command8 > * {
+    font-size: 0.88rem;
+    padding: 11px 9px;
+    gap: 7px;
+  }
+  .command8 svg {
+    width: 17px;
+  }
+  .command8 > :first-child svg:last-child {
+    display: none;
+  }
+  .command8 small {
+    font-size: 0.72rem;
+  }
+  .panel8 {
+    padding: 14px;
+    gap: 12px;
+  }
+  .band8 {
+    padding: 18px;
+  }
+  .columns8 {
+    gap: 3px;
+  }
+  .columns8 small {
+    font-size: 0.62rem;
+  }
+  .columns8 > div {
+    font-size: 0.72rem;
+  }
+  .page8 {
+    gap: 15px;
+  }
+  .duo8 {
+    gap: 9px;
+  }
+  .page8 .btn,
+  .panel8 .btn {
+    white-space: normal;
+    max-width: 100%;
+  }
+  .app .page8 h1 {
+    font-size: 2.2rem;
+  }
+  .film8 .row > * {
+    width: 100%;
+  }
+}
+@media (max-width: 390px) {
+  .command8 svg {
+    display: none;
+  }
+  .command8 > * {
+    padding-inline: 8px;
+  }
+  .columns8 {
+    gap: 2px;
+  }
+}

@@ -1,0 +1,812 @@
+.site .hero .herotext h1 {
+  font-size: clamp(2.4rem, 4.45vw, 5.25rem);
+  line-height: 1.12;
+}
+.site .top .bar > nav {
+  gap: clamp(10px, 1.65vw, 32px);
+}
+.h11 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.h11 :where(h1, h2, h3, p, small, form, fieldset, label, details) {
+  margin: 0;
+}
+.h11 h1,
+.h11 .briefdemo h2 {
+  font: 400 clamp(26px, 3vw, 48px) / 1.2 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.h11 h2 {
+  font:
+    730 clamp(19px, 1.6vw, 26px) / 1.25 Inter,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.h11 h3 {
+  font:
+    700 17px/1.32 Inter,
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.h11 p {
+  font:
+    450 15px/1.6 Inter,
+    sans-serif;
+  letter-spacing: -0.012em;
+  color: var(--muted);
+  max-width: 72ch;
+}
+.h11 small {
+  display: block;
+  font:
+    500 12.5px/1.55 Inter,
+    sans-serif;
+  color: var(--muted);
+}
+.h11 .spread,
+.nline,
+.nrow,
+.nlabel,
+.nlink,
+.nchip,
+.ncheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.h11 .spread,
+.nline {
+  justify-content: space-between;
+}
+.h11 .nline {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.h11 .nline > div {
+  min-width: 0;
+}
+.h11 .nrow {
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.h11 input:not([type='checkbox']),
+.h11 select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    500 15px Inter,
+    sans-serif;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--card-line);
+  border-radius: 8px;
+  accent-color: var(--accent);
+}
+.h11 .nrow > input {
+  flex: 1 1 130px;
+}
+.h11 .nrow > select {
+  width: auto;
+}
+.h11 label {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 0;
+}
+.h11 label input,
+.h11 label select {
+  margin-top: 7px;
+}
+.h11 input[type='checkbox'] {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.h11 label.ncheck {
+  flex-wrap: nowrap;
+  font-size: 13px;
+}
+.h11 fieldset,
+.h11 form,
+.h11 details[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 13px;
+}
+.h11 details > summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 700;
+  list-style: revert;
+}
+.h11 details[open] > :not(summary) {
+  margin-top: 12px;
+}
+.h11 button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+.h11 .nlabel {
+  font:
+    400 13px/1.4 Silkscreen,
+    monospace;
+  color: var(--accent);
+  letter-spacing: -0.045em;
+  gap: 7px;
+}
+.h11 .nlink,
+.h11 .nchip,
+.pinlist button {
+  font:
+    650 13.5px/1.35 Inter,
+    sans-serif;
+  color: var(--green);
+  background: transparent;
+  padding: 5px 0;
+  border: none;
+  text-align: start;
+  width: fit-content;
+  gap: 5px;
+}
+.h11 .nlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.h11 .nchip {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 36px;
+  background: var(--paper);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.h11 .nchip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.h11 .nchip:hover,
+.pinlist button:hover {
+  background: var(--mist);
+  border-color: var(--accent);
+}
+.h11 .nchip[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--mist);
+}
+.h11 .nchip[aria-pressed='false'] i {
+  opacity: 0.25;
+}
+.ncard,
+.nside,
+.nissue,
+.nai,
+.nfocus,
+.briefdemo,
+.mapdemo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 13px;
+  min-width: 0;
+}
+.ncard,
+.nsave,
+.nstats,
+.show11 {
+  padding: clamp(17px, 1.8vw, 28px);
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 3px 0 var(--shade);
+}
+.h11 .ncard > .btn,
+.h11 form > .btn {
+  justify-self: start;
+}
+.nmain,
+.nmaplayout,
+.nfields,
+.plans11,
+.nstats,
+.show11 {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(285px, 1fr);
+  align-items: start;
+}
+.nfields {
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  align-items: end;
+}
+.nside {
+  gap: 18px;
+}
+.nstats,
+.plans11 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+.nstats > div {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+.nstats > div + div {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 16px;
+}
+.nstats b {
+  font:
+    740 clamp(20px, 2.2vw, 34px) / 1.2 Inter,
+    sans-serif;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.nstats > div > small:first-child {
+  color: var(--ink);
+  font-weight: 680;
+  font-size: 14px;
+}
+.nstats:has(> div:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.h11 meter {
+  display: block;
+  accent-color: var(--accent);
+  margin-top: 6px;
+  width: 100%;
+  height: 16px;
+}
+.nissue {
+  border-top: 1px solid var(--line);
+  padding: 18px 0 5px;
+  gap: 9px;
+}
+.nissue summary {
+  font-size: 13px;
+}
+.nrisk {
+  border-radius: 5px;
+  font: 660 12px/1.5 Inter;
+  padding: 3px 9px;
+  color: #185034;
+  background: #d6ebbf;
+}
+.nrisk.r3 {
+  color: #7e2f1b;
+  background: #ffe0c6;
+}
+.nrisk.r2 {
+  color: #72410b;
+  background: #ffedb6;
+}
+.nai,
+.nfocus,
+.area11,
+.regional {
+  background: var(--mist);
+  border: 1px solid var(--card-line);
+}
+.nai,
+.nfocus {
+  padding: 16px;
+  border-radius: 12px;
+  gap: 9px;
+}
+.h11 .area11,
+.h11 .regional {
+  background-image: radial-gradient(var(--line) 0.8px, transparent 0.9px);
+  background-size: 10px 10px;
+  color: var(--ink);
+}
+.h11 a.area11:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.nmorning {
+  position: relative;
+  border-radius: 16px;
+  border: 2px solid var(--edge);
+  background:
+    linear-gradient(90deg, var(--paper) 1%, var(--paper) 35%, transparent 73%),
+    url('/pasture.png') right 60% / cover no-repeat;
+  box-shadow: 0 4px var(--shade);
+  isolation: isolate;
+}
+.nmorning > div {
+  display: grid;
+  gap: 13px;
+  max-width: min(610px, 65%);
+  padding: clamp(20px, 2.65vw, 39px);
+}
+.nmorning p {
+  color: var(--ink);
+  font-size: 16px;
+  max-width: 45ch;
+}
+.h11 .nmorning form {
+  border-radius: 12px;
+  padding: 6px 7px 6px 14px;
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  gap: 5px;
+  box-shadow: 0 3px 0 var(--shade);
+}
+.h11 .nmorning form input:not([type='checkbox']) {
+  border: 0;
+  background: none;
+  padding: 5px;
+  flex: 1;
+}
+.nmorning form button {
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: #185237;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+}
+.h11[dir='rtl'] .nmorning > div {
+  background: var(--paper);
+  border-radius: 14px;
+}
+.h11[dir='rtl'] h1 {
+  font-family: Inter, Arial, sans-serif;
+}
+.nmaplayout {
+  grid-template-columns: minmax(0, 2fr) minmax(265px, 1fr);
+  gap: 14px;
+}
+.plotcard {
+  padding: 15px;
+}
+.plotbox {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px solid #9eaf85;
+  background: #e7efd6;
+  background-image:
+    linear-gradient(#749b671f 1px, transparent 1px),
+    linear-gradient(90deg, #749b671f 1px, transparent 1px),
+    linear-gradient(25deg, #d7e8b9, transparent);
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
+}
+.plotbox .fieldplot {
+  background: transparent;
+  height: clamp(385px, 52vh, 600px);
+  width: 100%;
+  z-index: 2;
+  direction: ltr;
+}
+.plotbox .plotedit {
+  cursor: crosshair;
+}
+.plotbox .leaflet-tooltip {
+  background: #fffdee;
+  border: 1px solid #6b8668;
+  color: #133e31;
+  box-shadow: 0 1px 4px #103e3022;
+  font:
+    650 11px/1.3 Inter,
+    sans-serif;
+  padding: 4px 7px;
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.plotbox .leaflet-control-zoom a {
+  color: #153a2a;
+  background: #fffef8;
+}
+.plotbadge,
+.osmcredit,
+.pointbtn,
+.crosspin,
+.nogl {
+  position: absolute;
+  z-index: 4;
+}
+.plotbadge {
+  top: 10px;
+  right: 10px;
+  background: #143f32;
+  color: #f7ffe8;
+  padding: 5px 10px;
+  font: 650 11px Inter;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.h11 .pointbtn {
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.crosspin {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 700 28px monospace;
+  color: #143c29;
+  text-shadow: 0 0 2px white;
+  pointer-events: none;
+}
+.mapgl11 {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+.nstatic {
+  position: absolute;
+  z-index: 4;
+  top: 42px;
+  right: 10px;
+  background: #fffef8;
+  color: #163c2a;
+  border: 1px solid #a1b68d;
+  border-radius: 5px;
+  font: 600 12px Inter;
+  padding: 6px;
+}
+.plotbox:has(img.mapgl11) .osmcredit {
+  display: none;
+}
+.plotbox .nogl small {
+  color: #133e31;
+}
+.withgl .leaflet-control-scale {
+  margin-bottom: 52px;
+}
+.mapgl11 .mapboxgl-ctrl-bottom-left {
+  bottom: 18px;
+}
+.osmcredit {
+  bottom: 0;
+  right: 0;
+  left: 0;
+  text-align: right;
+  padding: 2px 5px;
+  background: #fffe;
+  color: #1c2a27;
+  font:
+    500 10px/1.3 Arial,
+    sans-serif;
+}
+.osmcredit a {
+  color: inherit;
+}
+.nogl {
+  left: 8px;
+  right: 8px;
+  bottom: 72px;
+  background: #fffbe7;
+  color: #392a13 !important;
+  padding: 10px;
+  border-radius: 7px;
+}
+.pinlist {
+  max-height: 285px;
+  overflow: auto;
+}
+.pinlist button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.pinlist button svg:last-child {
+  margin-inline-start: auto;
+}
+.nsave {
+  position: sticky;
+  bottom: 16px;
+  z-index: 8;
+  padding: 13px 17px;
+  border: 2px solid var(--accent);
+}
+.ndock {
+  display: none;
+}
+.labelsheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 8px;
+}
+.labelsheet > div {
+  padding: 12px;
+  border: 1px dashed var(--ink);
+  break-inside: avoid;
+}
+.showcase11 {
+  padding-block: clamp(36px, 5vw, 88px);
+}
+.show11 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 5%;
+  padding: clamp(20px, 3.3vw, 54px);
+  border-radius: 20px;
+}
+.briefdemo {
+  gap: 18px;
+}
+.briefdemo > p {
+  font-size: 17px;
+}
+.briefdemo label {
+  max-width: 330px;
+}
+.mapscene {
+  border: 2px solid var(--edge);
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  aspect-ratio: 1.25;
+  box-shadow: 0 4px var(--shade);
+  background: var(--mist);
+}
+.mapscene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mapscene > button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #153a2a;
+  background: #fffef6;
+  color: #153a2a;
+  box-shadow: 0 4px #153a2a;
+  border-radius: 9px;
+  font: 800 15px Inter;
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.mapscene > button[aria-pressed='true'],
+.mapscene > button:hover {
+  background: #ffcf5d;
+  transform: translate(-50%, -58%);
+}
+.mapscene > b {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  font: 400 12px Silkscreen;
+  color: white;
+  background: #153a2a;
+  padding: 6px 11px;
+  border-radius: 6px;
+}
+.cow11 {
+  position: absolute;
+  left: 61%;
+  top: 44%;
+}
+.plans11 .ncard {
+  height: 100%;
+  align-content: space-between;
+}
+.farm11 .workspacebar > .row {
+  gap: 13px;
+}
+@media (max-width: 1150px) {
+  .nmaplayout {
+    grid-template-columns: 1fr;
+  }
+  .plans11 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .farm11 .workspacebar .identity b {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .nmain,
+  .show11 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .nmorning > div {
+    max-width: 78%;
+  }
+  .nside {
+    grid-template-columns: 1fr 1fr;
+  }
+  .farm11 .workspacebar .desktop {
+    display: none;
+  }
+  .farm11 .workspace {
+    padding-bottom: 110px;
+  }
+  .ndock {
+    display: grid;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    background: var(--paper);
+    border-top: 1px solid var(--card-line);
+    padding: 7px 2px calc(8px + env(safe-area-inset-bottom));
+    z-index: 11;
+    box-shadow: 0 -6px 12px #133e3108;
+  }
+  .ndock a,
+  .ndock button {
+    display: grid;
+    place-items: center;
+    gap: 5px;
+    font:
+      650 11px Inter,
+      sans-serif;
+    color: var(--ink);
+    background: none;
+    border: none;
+    padding: 5px 0;
+    letter-spacing: -0.04em;
+  }
+  .ndock .isnow {
+    color: var(--green);
+    background: var(--mist);
+    border-radius: 8px;
+  }
+  .nsave {
+    bottom: 80px;
+  }
+  .farm11 .workspacebar > .row {
+    gap: 8px;
+  }
+  .h11 .nchip {
+    min-height: 40px;
+  }
+}
+@media (max-width: 700px) {
+  .site .hero .herotext h1 {
+    font-size: clamp(1.95rem, 7.5vw, 3.1rem);
+  }
+  .site .hero .herotext h1 br:last-of-type {
+    display: none;
+  }
+  .h11 {
+    gap: 15px;
+  }
+  .nside,
+  .plans11 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nstats {
+    grid-template-columns: 1fr 1fr;
+    padding: 15px;
+    gap: 16px;
+  }
+  .nstats > div:nth-child(3) {
+    border: 0;
+    padding: 0;
+  }
+  .nstats:has(> div:nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+  .nstats:has(> div:nth-child(3):last-child) > div {
+    border: 0;
+    padding: 0;
+  }
+  .nmorning {
+    background:
+      linear-gradient(180deg, var(--paper) 54%, transparent 86%),
+      url('/pasture.png') right bottom/140% auto no-repeat,
+      var(--paper);
+  }
+  .nmorning > div {
+    max-width: 100%;
+    padding: 20px 16px 125px;
+    gap: 11px;
+  }
+  .nmorning p {
+    font-size: 14px;
+  }
+  .nmorning .nrow {
+    background: var(--paper);
+    border-radius: 7px;
+    width: fit-content;
+    padding-inline: 4px;
+  }
+  .mapscene {
+    aspect-ratio: 1.14;
+  }
+  .show11 {
+    padding: 16px;
+  }
+  .farm11 .workspacebar .row > .btn {
+    font-size: 11px;
+    min-height: 38px;
+    padding: 5px 8px;
+  }
+  .farm11 .workspacebar .row > .btn svg,
+  .farm11 .workspacebar .identity {
+    display: none;
+  }
+  .farm11 .workspacebar > .row {
+    gap: 5px;
+    max-width: calc(100% - 38px);
+  }
+  .farm11 .workspacebar {
+    padding-inline: 10px;
+  }
+  .farm11 .workspacebar button.icon {
+    width: 31px;
+    min-width: 31px;
+  }
+  .h11 .plotcard {
+    padding: 10px;
+  }
+  .h11 .btn {
+    white-space: normal;
+  }
+  .h11 .nrow > select {
+    max-width: 100%;
+  }
+  .plotbox .fieldplot {
+    height: 355px;
+  }
+}
+@media print {
+  body:has(.labelmode) * {
+    visibility: hidden;
+  }
+  .labelmode .labelsheet,
+  .labelmode .labelsheet * {
+    visibility: visible !important;
+  }
+  .labelmode .labelsheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: black;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h11 * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
